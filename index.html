@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Snake Táctil</title>
+  <title>Snake Nokia 3210</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,9 +14,9 @@
     body {
       margin: 0;
       padding: 16px;
-      background-color: #121212;
-      color: #ffffff;
-      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #1f242d;
+      color: #c7d0d8;
+      font-family: 'Courier New', Courier, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -24,46 +24,77 @@
       min-height: 100vh;
       overflow: hidden;
     }
+    .nokia-frame {
+      background-color: #363e4a;
+      padding: 18px 16px 22px 16px;
+      border-radius: 28px;
+      border: 4px solid #525c6b;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 390px;
+    }
+    .brand {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      letter-spacing: 3px;
+      font-size: 1rem;
+      color: #d0d7de;
+      margin-bottom: 10px;
+    }
+    .lcd-bezel {
+      background-color: #879e0f;
+      padding: 10px;
+      border-radius: 10px;
+      border: 4px solid #222730;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
+      width: 100%;
+    }
     .header {
       display: flex;
       justify-content: space-between;
       width: 100%;
-      max-width: 360px;
-      margin-bottom: 12px;
-      font-size: 1.2rem;
-      font-weight: bold;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #1d2605;
+      color: #1d2605;
+      font-size: 1.15rem;
+      font-weight: 900;
     }
     canvas {
-      background-color: #1b261b;
-      border: 3px solid #4caf50;
-      border-radius: 10px;
+      background-color: #9bbc0f;
+      border: 2px solid #1d2605;
       width: 100%;
-      max-width: 360px;
       aspect-ratio: 1 / 1;
       display: block;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      image-rendering: pixelated;
     }
     .controls {
       margin-top: 20px;
       display: grid;
-      grid-template-columns: repeat(3, 68px);
-      grid-template-rows: repeat(3, 68px);
+      grid-template-columns: repeat(3, 72px);
+      grid-template-rows: repeat(3, 56px);
       gap: 8px;
     }
     .btn {
-      background-color: #2c2c2c;
-      border: 2px solid #4caf50;
-      border-radius: 16px;
-      color: #ffffff;
-      font-size: 1.6rem;
+      background: linear-gradient(180deg, #5a6475 0%, #3d4452 100%);
+      border: 2px solid #222730;
+      border-radius: 18px;
+      color: #e6edf3;
+      font-size: 1.3rem;
+      font-weight: bold;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 4px 0 #1b1f26;
     }
     .btn:active {
-      background-color: #4caf50;
-      color: #121212;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1b1f26;
+      background: #2e3440;
     }
     .up { grid-column: 2; grid-row: 1; }
     .left { grid-column: 1; grid-row: 2; }
@@ -72,47 +103,59 @@
     #overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(29, 38, 5, 0.92);
+      color: #9bbc0f;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 20px;
+      z-index: 10;
+    }
+    #overlay h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
     }
     #overlay button {
-      margin-top: 16px;
-      padding: 12px 28px;
+      margin-top: 18px;
+      padding: 12px 26px;
+      font-family: 'Courier New', Courier, monospace;
       font-size: 1.1rem;
-      font-weight: bold;
-      background-color: #4caf50;
-      color: #121212;
-      border: none;
-      border-radius: 8px;
+      font-weight: 900;
+      background-color: #9bbc0f;
+      color: #1d2605;
+      border: 3px solid #1d2605;
+      border-radius: 6px;
       cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <span>Puntos: <span id="score">0</span></span>
-    <span>Récord: <span id="highScore">0</span></span>
-  </div>
+  <div class="nokia-frame">
+    <div class="brand">NOKIA</div>
+    <div class="lcd-bezel">
+      <div class="header">
+        <span>PTS: <span id="score">000</span></span>
+        <span>MAX: <span id="highScore">000</span></span>
+      </div>
+      <canvas id="game" width="360" height="360"></canvas>
+    </div>
 
-  <canvas id="game" width="360" height="360"></canvas>
-
-  <div class="controls">
-    <button class="btn up" aria-label="Arriba" onclick="setDir('UP')">▲</button>
-    <button class="btn left" aria-label="Izquierda" onclick="setDir('LEFT')">◀</button>
-    <button class="btn right" aria-label="Derecha" onclick="setDir('RIGHT')">▶</button>
-    <button class="btn down" aria-label="Abajo" onclick="setDir('DOWN')">▼</button>
+    <div class="controls">
+      <button class="btn up" aria-label="Arriba" onclick="setDir('UP')">2 ▲</button>
+      <button class="btn left" aria-label="Izquierda" onclick="setDir('LEFT')">4 ◀</button>
+      <button class="btn right" aria-label="Derecha" onclick="setDir('RIGHT')">6 ▶</button>
+      <button class="btn down" aria-label="Abajo" onclick="setDir('DOWN')">8 ▼</button>
+    </div>
   </div>
 
   <div id="overlay">
-    <h2>¡Fin de la partida!</h2>
-    <p>Puntuación final: <strong id="finalScore">0</strong></p>
-    <button onclick="resetGame()">Jugar de nuevo</button>
+    <h2>GAME OVER</h2>
+    <p>PUNTUACIÓN: <strong id="finalScore">0</strong></p>
+    <button onclick="resetGame()">REINICIAR</button>
   </div>
 
   <script>
@@ -121,25 +164,29 @@
     const box = 18;
     const gridCount = canvas.width / box;
 
+    const LCD_BG = '#9bbc0f';
+    const LCD_GRID = '#8bac0f';
+    const LCD_DARK = '#1d2605';
+
     let snake, food, dir, nextDir, score, gameLoop;
-    let highScore = localStorage.getItem('snakeHigh') || 0;
-    document.getElementById('highScore').textContent = highScore;
+    let highScore = Number(localStorage.getItem('nokiaSnakeHigh')) || 0;
+    document.getElementById('highScore').textContent = String(highScore).padStart(3, '0');
 
     function init() {
-      // Empieza con 3 segmentos para verse como una serpiente desde el inicio
       snake = [
         { x: 10 * box, y: 10 * box },
         { x: 9 * box, y: 10 * box },
-        { x: 8 * box, y: 10 * box }
+        { x: 8 * box, y: 10 * box },
+        { x: 7 * box, y: 10 * box }
       ];
       dir = 'RIGHT';
       nextDir = 'RIGHT';
       score = 0;
-      document.getElementById('score').textContent = score;
+      document.getElementById('score').textContent = '000';
       document.getElementById('overlay').style.display = 'none';
       spawnFood();
       clearInterval(gameLoop);
-      gameLoop = setInterval(draw, 130);
+      gameLoop = setInterval(draw, 175);
     }
 
     function spawnFood() {
@@ -158,10 +205,10 @@
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'ArrowUp') setDir('UP');
-      if (e.key === 'ArrowDown') setDir('DOWN');
-      if (e.key === 'ArrowLeft') setDir('LEFT');
-      if (e.key === 'ArrowRight') setDir('RIGHT');
+      if (e.key === 'ArrowUp' || e.key === '2') setDir('UP');
+      if (e.key === 'ArrowDown' || e.key === '8') setDir('DOWN');
+      if (e.key === 'ArrowLeft' || e.key === '4') setDir('LEFT');
+      if (e.key === 'ArrowRight' || e.key === '6') setDir('RIGHT');
     });
 
     let touchStartX = 0, touchStartY = 0;
@@ -183,95 +230,58 @@
     }, { passive: true });
 
     function drawGrid() {
-      for (let row = 0; row < gridCount; row++) {
-        for (let col = 0; col < gridCount; col++) {
-          ctx.fillStyle = (row + col) % 2 === 0 ? '#1e281e' : '#182118';
-          ctx.fillRect(col * box, row * box, box, box);
-        }
+      ctx.fillStyle = LCD_BG;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = LCD_GRID;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= gridCount; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * box, 0);
+        ctx.lineTo(i * box, canvas.height);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i * box);
+        ctx.lineTo(canvas.width, i * box);
+        ctx.stroke();
       }
     }
 
     function drawFood() {
-      const cx = food.x + box / 2;
-      const cy = food.y + box / 2;
-      // Manzana roja
-      ctx.fillStyle = '#ff4444';
-      ctx.beginPath();
-      ctx.arc(cx, cy + 1, box / 2.4, 0, Math.PI * 2);
-      ctx.fill();
-      // Hojita verde
-      ctx.fillStyle = '#69f0ae';
-      ctx.beginPath();
-      ctx.ellipse(cx + 2, cy - box / 2.5, 4, 2, Math.PI / 4, 0, Math.PI * 2);
-      ctx.fill();
+      const p = box / 3;
+      ctx.fillStyle = LCD_DARK;
+      ctx.fillRect(food.x + p, food.y + 1, p, p - 1);
+      ctx.fillRect(food.x + 1, food.y + p, p - 1, p);
+      ctx.fillRect(food.x + p * 2, food.y + p, p - 1, p);
+      ctx.fillRect(food.x + p, food.y + p * 2, p, p - 1);
     }
 
     function drawSnake() {
-      for (let i = snake.length - 1; i >= 0; i--) {
+      for (let i = 0; i < snake.length; i++) {
         const seg = snake[i];
+        ctx.fillStyle = LCD_DARK;
+
         if (i === 0) {
-          // Cabeza de serpiente
-          ctx.fillStyle = '#69f0ae';
-          ctx.beginPath();
-          ctx.roundRect(seg.x + 1, seg.y + 1, box - 2, box - 2, 6);
-          ctx.fill();
-
-          // Lengua bífida roja
-          ctx.strokeStyle = '#ff5252';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          const cx = seg.x + box / 2;
-          const cy = seg.y + box / 2;
-          if (dir === 'RIGHT') {
-            ctx.moveTo(seg.x + box - 1, cy);
-            ctx.lineTo(seg.x + box + 4, cy - 2);
-            ctx.moveTo(seg.x + box - 1, cy);
-            ctx.lineTo(seg.x + box + 4, cy + 2);
-          } else if (dir === 'LEFT') {
-            ctx.moveTo(seg.x + 1, cy);
-            ctx.lineTo(seg.x - 4, cy - 2);
-            ctx.moveTo(seg.x + 1, cy);
-            ctx.lineTo(seg.x - 4, cy + 2);
-          } else if (dir === 'UP') {
-            ctx.moveTo(cx, seg.y + 1);
-            ctx.lineTo(cx - 2, seg.y - 4);
-            ctx.moveTo(cx, seg.y + 1);
-            ctx.lineTo(cx + 2, seg.y - 4);
-          } else if (dir === 'DOWN') {
-            ctx.moveTo(cx, seg.y + box - 1);
-            ctx.lineTo(cx - 2, seg.y + box + 4);
-            ctx.moveTo(cx, seg.y + box - 1);
-            ctx.lineTo(cx + 2, seg.y + box + 4);
-          }
-          ctx.stroke();
-
-          // Ojos según dirección
-          ctx.fillStyle = '#121212';
-          let eye1, eye2;
-          if (dir === 'RIGHT') {
-            eye1 = { x: seg.x + box - 5, y: seg.y + 5 };
-            eye2 = { x: seg.x + box - 5, y: seg.y + box - 5 };
-          } else if (dir === 'LEFT') {
-            eye1 = { x: seg.x + 5, y: seg.y + 5 };
-            eye2 = { x: seg.x + 5, y: seg.y + box - 5 };
-          } else if (dir === 'UP') {
-            eye1 = { x: seg.x + 5, y: seg.y + 5 };
-            eye2 = { x: seg.x + box - 5, y: seg.y + 5 };
+          ctx.fillRect(seg.x + 1, seg.y + 1, box - 2, box - 2);
+          ctx.fillStyle = LCD_BG;
+          if (dir === 'RIGHT' || dir === 'LEFT') {
+            const eyeX = dir === 'RIGHT' ? seg.x + box - 6 : seg.x + 3;
+            ctx.fillRect(eyeX, seg.y + 3, 3, 3);
+            ctx.fillRect(eyeX, seg.y + box - 6, 3, 3);
           } else {
-            eye1 = { x: seg.x + 5, y: seg.y + box - 5 };
-            eye2 = { x: seg.x + box - 5, y: seg.y + box - 5 };
+            const eyeY = dir === 'DOWN' ? seg.y + box - 6 : seg.y + 3;
+            ctx.fillRect(seg.x + 3, eyeY, 3, 3);
+            ctx.fillRect(seg.x + box - 6, eyeY, 3, 3);
           }
-          ctx.beginPath();
-          ctx.arc(eye1.x, eye1.y, 2, 0, Math.PI * 2);
-          ctx.arc(eye2.x, eye2.y, 2, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = LCD_DARK;
+          if (dir === 'RIGHT') ctx.fillRect(seg.x + box - 1, seg.y + 7, 4, 4);
+          if (dir === 'LEFT') ctx.fillRect(seg.x - 3, seg.y + 7, 4, 4);
+          if (dir === 'UP') ctx.fillRect(seg.x + 7, seg.y - 3, 4, 4);
+          if (dir === 'DOWN') ctx.fillRect(seg.x + 7, seg.y + box - 1, 4, 4);
         } else {
-          // Cuerpo que se estrecha ligeramente hacia la cola
-          const shrink = i === snake.length - 1 ? 3 : 1.5;
-          ctx.fillStyle = i % 2 === 0 ? '#4caf50' : '#43a047';
-          ctx.beginPath();
-          ctx.roundRect(seg.x + shrink, seg.y + shrink, box - shrink * 2, box - shrink * 2, 5);
-          ctx.fill();
+          ctx.fillRect(seg.x + 2, seg.y + 2, box - 4, box - 4);
+          ctx.fillStyle = LCD_BG;
+          ctx.fillRect(seg.x + 6, seg.y + 6, box - 12, box - 12);
         }
       }
     }
@@ -304,26 +314,10 @@
       const newHead = { x: headX, y: headY };
 
       if (headX === food.x && headY === food.y) {
-        score++;
-        document.getElementById('score').textContent = score;
+        score += 5;
+        document.getElementById('score').textContent = String(score).padStart(3, '0');
         if (score > highScore) {
           highScore = score;
-          localStorage.setItem('snakeHigh', highScore);
-          document.getElementById('highScore').textContent = highScore;
+          localStorage.setItem('nokiaSnakeHigh', highScore);
+          document.getElementById('highScore').textContent = String(highScore).padStart(3, '0');
         }
-        spawnFood();
-      } else {
-        snake.pop();
-      }
-
-      snake.unshift(newHead);
-    }
-
-    function resetGame() {
-      init();
-    }
-
-    init();
-  </script>
-</body>
-</html>
