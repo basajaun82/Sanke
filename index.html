@@ -321,3 +321,8 @@
           localStorage.setItem('nokiaSnakeHigh', highScore);
           document.getElementById('highScore').textContent = String(highScore).padStart(3, '0');
         }
+        spawnFood();
+      } else {
+        snake.pop();
+      }
+
