@@ -5,203 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Snake Nokia 3210</title>
   <style>
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-    }
-    body {
-      margin: 0;
-      padding: 16px;
-      background-color: #1f242d;
-      color: #c7d0d8;
-      font-family: 'Courier New', Courier, monospace;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
-    }
-    .nokia-frame {
-      background-color: #363e4a;
-      padding: 18px 16px 22px 16px;
-      border-radius: 28px;
-      border: 4px solid #525c6b;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255,255,255,0.15);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 390px;
-    }
-    .brand {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-weight: 900;
-      letter-spacing: 3px;
-      font-size: 1rem;
-      color: #d0d7de;
-      margin-bottom: 10px;
-    }
-    .lcd-bezel {
-      background-color: #879e0f;
-      padding: 10px;
-      border-radius: 10px;
-      border: 4px solid #222730;
-      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
-      width: 100%;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-      margin-bottom: 6px;
-      padding-bottom: 4px;
-      border-bottom: 2px solid #1d2605;
-      color: #1d2605;
-      font-size: 1.15rem;
-      font-weight: 900;
-    }
-    canvas {
-      background-color: #9bbc0f;
-      border: 2px solid #1d2605;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      display: block;
-      image-rendering: pixelated;
-    }
-    .controls {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: repeat(3, 72px);
-      grid-template-rows: repeat(3, 56px);
-      gap: 8px;
-    }
-    .btn {
-      background: linear-gradient(180deg, #5a6475 0%, #3d4452 100%);
-      border: 2px solid #222730;
-      border-radius: 18px;
-      color: #e6edf3;
-      font-size: 1.3rem;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #1b1f26;
-    }
-    .btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #1b1f26;
-      background: #2e3440;
-    }
-    .up { grid-column: 2; grid-row: 1; }
-    .left { grid-column: 1; grid-row: 2; }
-    .right { grid-column: 3; grid-row: 2; }
-    .down { grid-column: 2; grid-row: 3; }
-    #overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(29, 38, 5, 0.92);
-      color: #9bbc0f;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      z-index: 10;
-    }
-    #overlay h2 {
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-      letter-spacing: 2px;
-    }
-    #overlay button {
-      margin-top: 18px;
-      padding: 12px 26px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 1.1rem;
-      font-weight: 900;
-      background-color: #9bbc0f;
-      color: #1d2605;
-      border: 3px solid #1d2605;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    body { margin: 0; padding: 14px; background: #1f242d; color: #c7d0d8; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+    .nokia { background: #363e4a; padding: 16px 14px 20px; border-radius: 28px; border: 4px solid #525c6b; box-shadow: 0 12px 30px rgba(0,0,0,0.6); display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 380px; }
+    .brand { font-family: sans-serif; font-weight: 900; letter-spacing: 3px; font-size: 1rem; color: #d0d7de; margin-bottom: 10px; }
+    .lcd { background: #879e0f; padding: 10px; border-radius: 10px; border: 4px solid #222730; width: 100%; }
+    .header { display: flex; justify-content: space-between; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 2px solid #1d2605; color: #1d2605; font-size: 1.1rem; font-weight: 900; }
+    canvas { background: #9bbc0f; border: 2px solid #1d2605; width: 100%; aspect-ratio: 1/1; display: block; }
+    .controls { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 72px); grid-template-rows: repeat(3, 54px); gap: 8px; }
+    .btn { background: linear-gradient(180deg, #5a6475, #3d4452); border: 2px solid #222730; border-radius: 18px; color: #e6edf3; font-size: 1.25rem; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 0 #1b1f26; }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1b1f26; }
+    .up { grid-column: 2; grid-row: 1; } .left { grid-column: 1; grid-row: 2; } .right { grid-column: 3; grid-row: 2; } .down { grid-column: 2; grid-row: 3; }
+    #overlay { position: fixed; inset: 0; background: rgba(29,38,5,0.92); color: #9bbc0f; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 10; }
+    #overlay button { margin-top: 16px; padding: 12px 24px; font-family: inherit; font-size: 1.1rem; font-weight: 900; background: #9bbc0f; color: #1d2605; border: 3px solid #1d2605; border-radius: 6px; cursor: pointer; }
   </style>
 </head>
 <body>
-
-  <div class="nokia-frame">
+  <div class="nokia">
     <div class="brand">NOKIA</div>
-    <div class="lcd-bezel">
-      <div class="header">
-        <span>PTS: <span id="score">000</span></span>
-        <span>MAX: <span id="highScore">000</span></span>
-      </div>
+    <div class="lcd">
+      <div class="header"><span>PTS: <span id="score">000</span></span><span>MAX: <span id="highScore">000</span></span></div>
       <canvas id="game" width="360" height="360"></canvas>
     </div>
-
     <div class="controls">
-      <button class="btn up" aria-label="Arriba" onclick="setDir('UP')">2 ▲</button>
-      <button class="btn left" aria-label="Izquierda" onclick="setDir('LEFT')">4 ◀</button>
-      <button class="btn right" aria-label="Derecha" onclick="setDir('RIGHT')">6 ▶</button>
-      <button class="btn down" aria-label="Abajo" onclick="setDir('DOWN')">8 ▼</button>
+      <button class="btn up" onclick="setDir('UP')">2 ▲</button>
+      <button class="btn left" onclick="setDir('LEFT')">4 ◀</button>
+      <button class="btn right" onclick="setDir('RIGHT')">6 ▶</button>
+      <button class="btn down" onclick="setDir('DOWN')">8 ▼</button>
     </div>
   </div>
-
-  <div id="overlay">
-    <h2>GAME OVER</h2>
-    <p>PUNTUACIÓN: <strong id="finalScore">0</strong></p>
-    <button onclick="resetGame()">REINICIAR</button>
-  </div>
-
+  <div id="overlay"><h2>GAME OVER</h2><p>PUNTOS: <strong id="finalScore">0</strong></p><button onclick="init()">REINICIAR</button></div>
   <script>
-    const canvas = document.getElementById('game');
-    const ctx = canvas.getContext('2d');
-    const box = 18;
-    const gridCount = canvas.width / box;
-
-    const LCD_BG = '#9bbc0f';
-    const LCD_GRID = '#8bac0f';
-    const LCD_DARK = '#1d2605';
-
-    let snake, food, dir, nextDir, score, gameLoop;
-    let highScore = Number(localStorage.getItem('nokiaSnakeHigh')) || 0;
-    document.getElementById('highScore').textContent = String(highScore).padStart(3, '0');
+    const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), box = 18, grid = 20;
+    const BG = '#9bbc0f', GRID = '#8bac0f', DARK = '#1d2605';
+    let snake, food, dir, nextDir, score, loop, high = Number(localStorage.getItem('nokiaHigh')) || 0;
+    document.getElementById('highScore').textContent = String(high).padStart(3, '0');
 
     function init() {
-      snake = [
-        { x: 10 * box, y: 10 * box },
-        { x: 9 * box, y: 10 * box },
-        { x: 8 * box, y: 10 * box },
-        { x: 7 * box, y: 10 * box }
-      ];
-      dir = 'RIGHT';
-      nextDir = 'RIGHT';
-      score = 0;
+      snake = [{x: 10*box, y: 10*box}, {x: 9*box, y: 10*box}, {x: 8*box, y: 10*box}, {x: 7*box, y: 10*box}];
+      dir = nextDir = 'RIGHT'; score = 0;
       document.getElementById('score').textContent = '000';
       document.getElementById('overlay').style.display = 'none';
-      spawnFood();
-      clearInterval(gameLoop);
-      gameLoop = setInterval(draw, 175);
+      spawnFood(); clearInterval(loop); loop = setInterval(draw, 185);
     }
 
     function spawnFood() {
-      food = {
-        x: Math.floor(Math.random() * gridCount) * box,
-        y: Math.floor(Math.random() * gridCount) * box
-      };
+      food = { x: Math.floor(Math.random()*grid)*box, y: Math.floor(Math.random()*grid)*box };
       if (snake.some(s => s.x === food.x && s.y === food.y)) spawnFood();
     }
 
-    function setDir(newDir) {
-      if (newDir === 'UP' && dir !== 'DOWN') nextDir = 'UP';
-      if (newDir === 'DOWN' && dir !== 'UP') nextDir = 'DOWN';
-      if (newDir === 'LEFT' && dir !== 'RIGHT') nextDir = 'LEFT';
-      if (newDir === 'RIGHT' && dir !== 'LEFT') nextDir = 'RIGHT';
+    function setDir(d) {
+      if (d === 'UP' && dir !== 'DOWN') nextDir = 'UP';
+      if (d === 'DOWN' && dir !== 'UP') nextDir = 'DOWN';
+      if (d === 'LEFT' && dir !== 'RIGHT') nextDir = 'LEFT';
+      if (d === 'RIGHT' && dir !== 'LEFT') nextDir = 'RIGHT';
     }
 
     document.addEventListener('keydown', e => {
@@ -211,118 +68,66 @@
       if (e.key === 'ArrowRight' || e.key === '6') setDir('RIGHT');
     });
 
-    let touchStartX = 0, touchStartY = 0;
-    canvas.addEventListener('touchstart', e => {
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
-
+    let sx = 0, sy = 0;
+    canvas.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
     canvas.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > Math.abs(dy)) {
-        if (dx > 20) setDir('RIGHT');
-        else if (dx < -20) setDir('LEFT');
-      } else {
-        if (dy > 20) setDir('DOWN');
-        else if (dy < -20) setDir('UP');
-      }
-    }, { passive: true });
-
-    function drawGrid() {
-      ctx.fillStyle = LCD_BG;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = LCD_GRID;
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= gridCount; i++) {
-        ctx.beginPath();
-        ctx.moveTo(i * box, 0);
-        ctx.lineTo(i * box, canvas.height);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(0, i * box);
-        ctx.lineTo(canvas.width, i * box);
-        ctx.stroke();
-      }
-    }
-
-    function drawFood() {
-      const p = box / 3;
-      ctx.fillStyle = LCD_DARK;
-      ctx.fillRect(food.x + p, food.y + 1, p, p - 1);
-      ctx.fillRect(food.x + 1, food.y + p, p - 1, p);
-      ctx.fillRect(food.x + p * 2, food.y + p, p - 1, p);
-      ctx.fillRect(food.x + p, food.y + p * 2, p, p - 1);
-    }
-
-    function drawSnake() {
-      for (let i = 0; i < snake.length; i++) {
-        const seg = snake[i];
-        ctx.fillStyle = LCD_DARK;
-
-        if (i === 0) {
-          ctx.fillRect(seg.x + 1, seg.y + 1, box - 2, box - 2);
-          ctx.fillStyle = LCD_BG;
-          if (dir === 'RIGHT' || dir === 'LEFT') {
-            const eyeX = dir === 'RIGHT' ? seg.x + box - 6 : seg.x + 3;
-            ctx.fillRect(eyeX, seg.y + 3, 3, 3);
-            ctx.fillRect(eyeX, seg.y + box - 6, 3, 3);
-          } else {
-            const eyeY = dir === 'DOWN' ? seg.y + box - 6 : seg.y + 3;
-            ctx.fillRect(seg.x + 3, eyeY, 3, 3);
-            ctx.fillRect(seg.x + box - 6, eyeY, 3, 3);
-          }
-          ctx.fillStyle = LCD_DARK;
-          if (dir === 'RIGHT') ctx.fillRect(seg.x + box - 1, seg.y + 7, 4, 4);
-          if (dir === 'LEFT') ctx.fillRect(seg.x - 3, seg.y + 7, 4, 4);
-          if (dir === 'UP') ctx.fillRect(seg.x + 7, seg.y - 3, 4, 4);
-          if (dir === 'DOWN') ctx.fillRect(seg.x + 7, seg.y + box - 1, 4, 4);
-        } else {
-          ctx.fillRect(seg.x + 2, seg.y + 2, box - 4, box - 4);
-          ctx.fillStyle = LCD_BG;
-          ctx.fillRect(seg.x + 6, seg.y + 6, box - 12, box - 12);
-        }
-      }
-    }
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 20 ? 'RIGHT' : dx < -20 ? 'LEFT' : dir);
+      else setDir(dy > 20 ? 'DOWN' : dy < -20 ? 'UP' : dir);
+    }, {passive: true});
 
     function draw() {
       dir = nextDir;
-      drawGrid();
-      drawFood();
-      drawSnake();
-
-      let headX = snake[0].x;
-      let headY = snake[0].y;
-
-      if (dir === 'LEFT') headX -= box;
-      if (dir === 'UP') headY -= box;
-      if (dir === 'RIGHT') headX += box;
-      if (dir === 'DOWN') headY += box;
-
-      if (
-        headX < 0 || headY < 0 ||
-        headX >= canvas.width || headY >= canvas.height ||
-        snake.some(s => s.x === headX && s.y === headY)
-      ) {
-        clearInterval(gameLoop);
-        document.getElementById('finalScore').textContent = score;
-        document.getElementById('overlay').style.display = 'flex';
-        return;
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, 360, 360);
+      ctx.strokeStyle = GRID; ctx.lineWidth = 1;
+      for (let i = 0; i <= grid; i++) {
+        ctx.beginPath(); ctx.moveTo(i*box, 0); ctx.lineTo(i*box, 360); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i*box); ctx.lineTo(360, i*box); ctx.stroke();
       }
 
-      const newHead = { x: headX, y: headY };
+      const p = box / 3; ctx.fillStyle = DARK;
+      ctx.fillRect(food.x+p, food.y+1, p, p-1); ctx.fillRect(food.x+1, food.y+p, p-1, p);
+      ctx.fillRect(food.x+p*2, food.y+p, p-1, p); ctx.fillRect(food.x+p, food.y+p*2, p, p-1);
 
-      if (headX === food.x && headY === food.y) {
-        score += 5;
-        document.getElementById('score').textContent = String(score).padStart(3, '0');
-        if (score > highScore) {
-          highScore = score;
-          localStorage.setItem('nokiaSnakeHigh', highScore);
-          document.getElementById('highScore').textContent = String(highScore).padStart(3, '0');
+      snake.forEach((s, i) => {
+        ctx.fillStyle = DARK;
+        if (i === 0) {
+          ctx.fillRect(s.x+1, s.y+1, box-2, box-2);
+          ctx.fillStyle = BG;
+          if (dir === 'RIGHT' || dir === 'LEFT') {
+            const ex = dir === 'RIGHT' ? s.x+box-6 : s.x+3;
+            ctx.fillRect(ex, s.y+3, 3, 3); ctx.fillRect(ex, s.y+box-6, 3, 3);
+          } else {
+            const ey = dir === 'DOWN' ? s.y+box-6 : s.y+3;
+            ctx.fillRect(s.x+3, ey, 3, 3); ctx.fillRect(s.x+box-6, ey, 3, 3);
+          }
+          ctx.fillStyle = DARK;
+          if (dir === 'RIGHT') ctx.fillRect(s.x+box-1, s.y+7, 4, 4);
+          if (dir === 'LEFT') ctx.fillRect(s.x-3, s.y+7, 4, 4);
+          if (dir === 'UP') ctx.fillRect(s.x+7, s.y-3, 4, 4);
+          if (dir === 'DOWN') ctx.fillRect(s.x+7, s.y+box-1, 4, 4);
+        } else {
+          ctx.fillRect(s.x+2, s.y+2, box-4, box-4);
+          ctx.fillStyle = BG; ctx.fillRect(s.x+6, s.y+6, box-12, box-12);
         }
-        spawnFood();
-      } else {
-        snake.pop();
+      });
+
+      let hx = snake[0].x + (dir === 'RIGHT' ? box : dir === 'LEFT' ? -box : 0);
+      let hy = snake[0].y + (dir === 'DOWN' ? box : dir === 'UP' ? -box : 0);
+
+      if (hx < 0 || hy < 0 || hx >= 360 || hy >= 360 || snake.some(s => s.x === hx && s.y === hy)) {
+        clearInterval(loop); document.getElementById('finalScore').textContent = score;
+        document.getElementById('overlay').style.display = 'flex'; return;
       }
 
+      snake.unshift({x: hx, y: hy});
+      if (hx === food.x && hy === food.y) {
+        score += 5; document.getElementById('score').textContent = String(score).padStart(3, '0');
+        if (score > high) { high = score; localStorage.setItem('nokiaHigh', high); document.getElementById('highScore').textContent = String(high).padStart(3, '0'); }
+        spawnFood();
+      } else { snake.pop(); }
+    }
+    init();
+  </script>
+</body>
+</html>
